@@ -5,12 +5,12 @@ Mulk OLX — Interaktiv Telegram Bot (Wizard uslubi)
 Har bir filtr tanlanganidan keyin keyingisi avtomatik chiqadi.
 """
 
-import json, re, ssl, time, hashlib, codecs, requests, threading, random
+import os, json, re, ssl, time, hashlib, codecs, requests, threading, random
 import urllib.request as ulr
 from datetime import datetime, timedelta
 from pathlib import Path
 
-TOKEN   = "8669371925:AAF6uCLmZ_urgNfxS3iAMRvRNmrG_SAJuO0"
+TOKEN   = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_BASE = f"https://api.telegram.org/bot{TOKEN}"
 
 FILTERS_FILE = Path(__file__).parent / "user_filters.json"
@@ -870,7 +870,7 @@ def push_to_amocrm(ad):
     """E'lonni AmoCRM ga lead + kontakt sifatida yuboradi."""
     cfg    = load_config()
     domain = (cfg.get("amocrm_domain") or "").strip()
-    token  = (cfg.get("amocrm_token")  or "").strip()
+    token  = (cfg.get("amocrm_token") or os.environ.get("AMOCRM_TOKEN", "")).strip()
     if not domain or not token:
         return False
 
